@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0a0a;
+  --ink-2: #1a1a1a;
+  --muted: #5c6066;
+  --muted-2: #8a8f96;
+  --rule: #e5e5e5;
+  --rule-2: #f0f0f0;
+  --paper: #ffffff;
+  --paper-2: #fafaf8;
+  --paper-3: #f4f4f1;
+  --accent: #1e6fff;
+  --accent-soft: #e8f0ff;
+  --warn: #c0392b;
+  --ok: #0a7c53;
+  --f-display: 'Inter Tight', sans-serif;
+  --f-serif: 'Source Serif 4', Georgia, serif;
+  --f-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+/* Doctrine type patterns -------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  font-weight: 500;
+}
+
+.headline {
+  font-family: var(--f-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.serif-accent {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--f-mono);
+}
+
+.body-serif {
+  font-family: var(--f-serif);
+}
+
+/* Hairline rules ---------------------------------------------------------- */
+
+.rule-t {
+  border-top: 1px solid var(--rule);
+}
+.rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+.rule-l {
+  border-left: 1px solid var(--rule);
+}
+.rule-r {
+  border-right: 1px solid var(--rule);
+}
+.rule-all {
+  border: 1px solid var(--rule);
+}
+
+/* Square icon container --------------------------------------------------- */
+
+.icon-square {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* Scrollbars kept minimal ------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Event-log row blink on insert ------------------------------------------ */
+
+@keyframes flash-accent {
+  from {
+    background: var(--accent-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+.flash {
+  animation: flash-accent 1.1s ease-out;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+  }
+}
